@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Peta Sekolah Kluwut dan Sekitarnya</title>
+  <meta name="description" content="Web GIS lokasi sekolah di sekitar Desa Kluwut, Kabupaten Malang.">
+
+  <!-- Huruf Lexend -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap">
+
+  <!-- CSS Leaflet, lalu CSS buatan sendiri -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 1. Header aplikasi -->
+  <header class="header">
+    <h1>Peta Sekolah Kluwut</h1>
+    <p>Desa Kluwut dan sekitarnya, Kabupaten Malang</p>
+  </header>
+
+  <main class="isi">
+
+    <!-- 2. Area peta digital -->
+    <section class="area-peta" aria-label="Peta digital">
+      <div id="map"></div>
+      <p id="pesan-peta" class="pesan-peta" hidden>
+        Peta dasar tidak dapat dimuat. Periksa koneksi internet, lalu buka aplikasi lewat Live Server atau link online.
+      </p>
+    </section>
+
+    <!-- 3. Panel: pencarian, informasi lokasi, dan daftar sekolah -->
+    <aside class="panel" aria-label="Panel informasi">
+
+      <section id="info-lokasi" class="info-lokasi" aria-live="polite">
+        <p class="info-kosong">Klik marker di peta atau pilih sekolah dari daftar untuk melihat informasinya.</p>
+      </section>
+
+      <section class="cari">
+        <label for="input-cari">Cari sekolah</label>
+        <input type="search" id="input-cari" placeholder="Contoh: Kluwut" autocomplete="off">
+        <div id="filter" class="filter" role="group" aria-label="Saring menurut jenjang"></div>
+      </section>
+
+      <section class="daftar-sekolah">
+        <h2 id="judul-daftar">Daftar sekolah</h2>
+        <ul id="daftar"></ul>
+      </section>
+
+      <footer class="sumber">
+        Dibuat oleh Rony Zico Nurdin Puji Prasetyo, NIM 202402011030. Titik sekolah dari Google Maps,
+        jumlah siswa dan NPSN dari Kemendikdasmen, jalan dari OpenStreetMap, batas desa disederhanakan.
+      </footer>
+    </aside>
+  </main>
+
+  <!-- JavaScript Leaflet harus dimuat sebelum script.js -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="script.js"></script>
+</body>
+</html>

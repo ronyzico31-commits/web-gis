@@ -1,0 +1,218 @@
+/* ===== 1. Warna dan ukuran dasar =====
+   Warna jenjang mengikuti warna seragam sekolah. */
+:root {
+  --tk: #b45309;        /* oranye tua */
+  --sd: #c1121f;        /* merah, seragam SD */
+  --smp: #1d3b72;       /* biru tua, seragam SMP */
+  --sma: #5b6470;       /* abu-abu, seragam SMA/SMK */
+
+  --teks: #1c2733;
+  --teks-redup: #55616e;
+  --garis: #d5dbe2;
+  --latar: #ffffff;
+  --latar-redup: #f1f4f8;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  font-family: "Lexend", "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--teks);
+  background: var(--latar);
+}
+
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid #f2a900; outline-offset: 2px; }
+
+/* ===== 2. Header ===== */
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 16px;
+  padding: 14px 20px;
+  color: #ffffff;
+  background: var(--smp);
+}
+.header h1 { font-size: 22px; font-weight: 700; line-height: 1.25; }
+.header p { color: #d4deee; }
+
+/* ===== 3. Tata letak: panel di kiri, peta di kanan ===== */
+.isi {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  grid-template-areas: "panel peta";
+}
+.area-peta { grid-area: peta; position: relative; min-height: 0; }
+#map { width: 100%; height: 100%; background: #f2efe9; font-family: inherit; }
+
+.panel {
+  grid-area: panel;
+  overflow-y: auto;
+  border-right: 1px solid var(--garis);
+}
+
+.pesan-peta {
+  position: absolute;
+  left: 50%;
+  bottom: 32px;
+  z-index: 1000;
+  width: min(90%, 420px);
+  padding: 12px 16px;
+  color: #ffffff;
+  background: var(--teks);
+  border-radius: 6px;
+  transform: translateX(-50%);
+}
+
+/* ===== 4. Panel informasi lokasi ===== */
+.info-lokasi {
+  padding: 18px 20px;
+  background: var(--latar-redup);
+  border-bottom: 1px solid var(--garis);
+}
+.info-kosong { color: var(--teks-redup); }
+.info-judul { display: flex; gap: 12px; align-items: center; }
+.info-judul h2 { font-size: 19px; line-height: 1.3; }
+.info-lokasi .deskripsi { margin: 10px 0; }
+
+.rincian { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; }
+.rincian dt { color: var(--teks-redup); }
+.rincian dd { font-weight: 500; }
+
+.tombol-radius {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--smp);
+  border: 0;
+  border-radius: 6px;
+}
+.tombol-radius:hover { background: #142c57; }
+.hasil-radius { margin-top: 10px; }
+
+/* ===== 5. Lencana jenjang: dipakai di panel, daftar, dan marker ===== */
+.lencana {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 46px;
+  height: 30px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  border-radius: 4px;
+}
+.tk  { background: var(--tk); }
+.sd  { background: var(--sd); }
+.smp { background: var(--smp); }
+.sma { background: var(--sma); }
+
+/* ===== 6. Pencarian dan filter ===== */
+.cari { padding: 16px 20px 0; }
+.cari label { display: block; margin-bottom: 6px; font-weight: 600; }
+.cari input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  background: var(--latar);
+  border: 1px solid #8b97a5;
+  border-radius: 6px;
+}
+.filter { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.filter button {
+  min-height: 40px;
+  padding: 0 12px;
+  background: var(--latar);
+  border: 1px solid #8b97a5;
+  border-radius: 20px;
+}
+.filter button:hover { background: var(--latar-redup); }
+.filter button[aria-pressed="true"] { color: #ffffff; background: var(--teks); border-color: var(--teks); }
+
+/* ===== 7. Daftar sekolah ===== */
+.daftar-sekolah { padding: 18px 0 8px; }
+.daftar-sekolah h2 { padding: 0 20px 6px; font-size: 15px; font-weight: 600; }
+.daftar-sekolah ul { padding: 0; list-style: none; }
+.daftar-sekolah button {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  padding: 10px 20px;
+  text-align: left;
+  background: none;
+  border: 0;
+}
+.daftar-sekolah button:hover { background: var(--latar-redup); }
+.daftar-sekolah button[aria-current="true"] { background: #e2e9f4; }
+.daftar-sekolah strong { display: block; font-weight: 600; }
+.daftar-sekolah small { font-size: 13px; color: var(--teks-redup); }
+.daftar-kosong { padding: 6px 20px; color: var(--teks-redup); }
+.sumber { padding: 14px 20px 20px; font-size: 12.5px; color: var(--teks-redup); }
+
+/* ===== 8. Marker, popup, dan kontrol Leaflet ===== */
+.marker-sekolah { position: relative; }
+.marker-sekolah .lencana {
+  position: relative;
+  width: 44px;
+  height: 28px;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(20, 30, 45, .55);
+}
+/* Ujung runcing marker yang menunjuk ke titik lokasi */
+.marker-sekolah::after {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 27px;
+  border: 7px solid transparent;
+  border-top: 9px solid #ffffff;
+  filter: drop-shadow(0 2px 1px rgba(20, 30, 45, .4));
+}
+.marker-sekolah.terpilih { z-index: 1000 !important; }
+.marker-sekolah.terpilih .lencana { border-color: #f2a900; }
+.marker-sekolah.terpilih::after { border-top-color: #f2a900; }
+
+.leaflet-container { font-size: 14px; }
+.leaflet-popup-content-wrapper { border-radius: 6px; }
+.leaflet-popup-content { margin: 14px 16px; line-height: 1.5; }
+.leaflet-popup-content h3 { font-size: 16px; line-height: 1.3; }
+.leaflet-popup-content p { margin: 6px 0 0; }
+.popup-kategori { font-weight: 600; }
+.leaflet-control-layers label { padding: 3px 0; font-size: 14px; }
+.tombol-semua {
+  padding: 0 12px;
+  height: 34px;
+  font-weight: 600;
+  background: #ffffff;
+  border: 0;
+  border-radius: 2px;
+}
+.tombol-semua:hover { background: var(--latar-redup); }
+
+/* ===== 9. Tampilan HP dan tablet kecil: peta di atas, panel di bawah ===== */
+@media (max-width: 800px) {
+  .header { padding: 10px 16px; }
+  .header h1 { font-size: 19px; }
+  .header p { font-size: 13px; }
+  .isi {
+    grid-template-columns: 1fr;
+    grid-template-rows: 52% 1fr;
+    grid-template-areas: "peta" "panel";
+  }
+  .panel { border-right: 0; border-top: 1px solid var(--garis); }
+  .info-lokasi, .cari { padding-left: 16px; padding-right: 16px; }
+  .daftar-sekolah h2, .daftar-sekolah button { padding-left: 16px; padding-right: 16px; }
+}
